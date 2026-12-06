@@ -99,6 +99,7 @@ section.pg{display:none}section.pg.on{display:block}
 <div class="bar">
  <nav id="nav"></nav>
  <button class="spk" id="stop" title="Stop">&#9209;</button>
+ <select id="ev" title="Evaluación / Ebaluazioa" style="font:inherit;font-size:.85rem;border:1px solid var(--line);border-radius:99px;padding:4px 8px;background:var(--card);color:var(--ink)"></select>
  <div class="lang" id="lang"><button data-l="eu">EU</button><button data-l="es">ES</button><button data-l="both" class="on">EU+ES</button></div>
 </div>
 <main>
@@ -115,7 +116,7 @@ section.pg{display:none}section.pg.on{display:block}
 /* ===================== DATA (add new vocabulary here) ===================== */
 // Each set: id, title, items [{en, eu, es}]. Add new sets / units below; everything else is automatic.
 const SETS=[
- {id:"safari",title:"Safari animals",unit:"Unit 2",items:[
+ {id:"safari",title:"Safari animals",unit:"Unit 2",ev:1,items:[
   {en:"a bear",eu:"hartza",es:"un oso"},
   {en:"a kangaroo",eu:"kanguroa",es:"un canguro"},
   {en:"a camel",eu:"gamelua",es:"un camello"},
@@ -123,36 +124,36 @@ const SETS=[
   {en:"a crocodile",eu:"krokodiloa",es:"un cocodrilo"},
   {en:"a monkey",eu:"tximinoa",es:"un mono"},
   {en:"an elephant",eu:"elefantea",es:"un elefante"},
-  {en:"a snake",eu:"suge bat",es:"una serpiente"},
+  {en:"a snake",eu:"sugea",es:"una serpiente"},
   {en:"a giraffe",eu:"jirafa",es:"una jirafa"},
   {en:"a zebra",eu:"zebra",es:"una cebra"}]},
- {id:"sp1",title:"Spelling 1 · Environment",unit:"Unit 2",items:[
+ {id:"sp1",title:"Spelling 1 · Environment",unit:"Unit 2",ev:1,items:[
   {en:"environment",eu:"ingurumena",es:"medio ambiente"},
   {en:"kingdom",eu:"erreinua",es:"reino"},
   {en:"greenhouse effect",eu:"berotegi-efektua",es:"efecto invernadero"},
   {en:"biodiversity",eu:"biodibertsitatea",es:"biodiversidad"}]},
- {id:"sp2",title:"Spelling 2 · Habitats",unit:"Unit 2",items:[
+ {id:"sp2",title:"Spelling 2 · Habitats",unit:"Unit 2",ev:1,items:[
   {en:"desert",eu:"basamortua",es:"desierto"},
   {en:"rainforest",eu:"euri-oihana",es:"selva (tropical)"},
   {en:"jungle",eu:"oihana",es:"jungla"},
   {en:"reef",eu:"arrezifea",es:"arrecife"}]},
- {id:"sp3",title:"Spelling 3 · Australian animals",unit:"Unit 2",items:[
+ {id:"sp3",title:"Spelling 3 · Australian animals",unit:"Unit 2",ev:1,items:[
   {en:"a wombat",eu:"wombata",es:"un wombat"},
-  {en:"a wallaby",eu:"wallabya (kanguro txikia)",es:"un ualabí (canguro pequeño)"},
-  {en:"a box jellyfish",eu:"kutxa-marmoka",es:"una medusa caja"},
+  {en:"a wallaby",eu:"walabia (kanguroaren antzekoa, baina txikiagoa)",es:"un ualabí (canguro pequeño)"},
+  {en:"a box jellyfish",eu:"marmoka kubikoa",es:"una medusa caja"},
   {en:"a kookaburra",eu:"kukaburra",es:"un cucaburra"}]},
- {id:"sp4",title:"Spelling 4 · Animal parts and park",unit:"Unit 2",items:[
+ {id:"sp4",title:"Spelling 4 · Animal parts and park",unit:"Unit 2",ev:1,items:[
   {en:"tusks",eu:"letaginak",es:"colmillos"},
   {en:"paws",eu:"hankak",es:"patas"},
   {en:"claws",eu:"atzaparrak",es:"garras"},
   {en:"feathers",eu:"lumak",es:"plumas"},
   {en:"enclosures",eu:"esparruak",es:"jaulas, recintos"},
   {en:"trail",eu:"bidea, ibilbidea",es:"sendero"}]},
- {id:"sp5",title:"Spelling 5 · Special animals",unit:"Unit 2",items:[
+ {id:"sp5",title:"Spelling 5 · Special animals",unit:"Unit 2",ev:1,items:[
   {en:"a platypus",eu:"ornitorrinkoa",es:"un ornitorrinco"},
   {en:"an axolotl",eu:"axolotla",es:"un ajolote"},
   {en:"a chameleon",eu:"kamaleoia",es:"un camaleón"},
-  {en:"a guinea pig",eu:"indi-txerria",es:"una cobaya"}]}
+  {en:"a guinea pig",eu:"kobaia (akuria)",es:"una cobaya"}]}
 ];
 // Comparative / superlative practice. kind: cmp | sup | less. a: accepted answers
 const ADJ=[
@@ -172,6 +173,8 @@ const SENT=[
  {s:"A snake is ____ (loud) than a lion. (menos)",a:["less loud"]},
  {s:"This zoo is ____ (good) than that zoo.",a:["better"]},
  {s:"That trail is ____ (bad) than this trail.",a:["worse"]},
+ {s:"A snake is ____ (happy) than a monkey. (menos)",a:["less happy"]},
+ {s:"A zebra is ____ (beautiful) than a lion. (menos)",a:["less beautiful"]},
  {s:"The giraffe is ____ (tall) animal in the park.",a:["the tallest"]},
  {s:"The elephant is ____ (big) animal in the park.",a:["the biggest"]},
  {s:"The monkey is ____ (happy) animal in the park.",a:["the happiest"]},
@@ -179,9 +182,9 @@ const SENT=[
  {s:"The zebra is ____ (loud) animal in the park.",a:["the loudest"]}
 ];
 const IDIOMS=[
- {id:"i1",en:"It is raining cats and dogs",eu:"Euria pilaka ari du",es:"Llueve a cántaros",
+ {id:"i1",ev:1,en:"It is raining cats and dogs",eu:"Euria pilaka ari du",es:"Llueve a cántaros",
   how:{eu:"Euria asko ari duenean esaten da. Ez da literalki: katuak eta txakurrak ez dira erortzen.",es:"Se dice cuando llueve muchísimo. No es literal: no caen gatos y perros."}},
- {id:"i2",en:"Kill two birds with one stone",eu:"Bi txori tiro batez hil",es:"Matar dos pájaros de un tiro",
+ {id:"i2",ev:1,en:"Kill two birds with one stone",eu:"Bi txori tiro batez hil",es:"Matar dos pájaros de un tiro",
   how:{eu:"Ekintza bakar batekin bi gauza lortzea.",es:"Conseguir dos cosas con una sola acción."}}
 ];
 /* ===================== HELPERS ===================== */
@@ -191,28 +194,40 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const norm=s=>s.toLowerCase().replace(/[.,!?;:'"’]/g,"").replace(/\s+/g," ").trim();
 const noArt=s=>norm(s).replace(/^(a|an|the)\s+/,"");
 const tr=o=>`<span class="eu">${esc(o.eu)}</span><span class="es">${esc(o.es)}</span>`;
-const all=()=>SETS.flatMap(s=>s.items.map(i=>({...i,set:s.id,setTitle:s.title})));
+const EVALS=[{id:1,eu:"1. ebaluazioa",es:"1ª evaluación"},{id:2,eu:"2. ebaluazioa",es:"2ª evaluación"},{id:3,eu:"3. ebaluazioa",es:"3ª evaluación"}];
+const inEv=x=>!D.ev||D.ev==="all"||String(x.ev)===String(D.ev);
+const SETSV=()=>SETS.filter(inEv),IDV=()=>IDIOMS.filter(inEv);
+const all=()=>SETSV().flatMap(s=>s.items.map(i=>({...i,set:s.id,setTitle:s.title})));
 const store=(()=>{let d={};try{d=JSON.parse(localStorage.getItem("ing-v1"))||{}}catch(e){}d.known=d.known||{};d.weak=d.weak||{};d.dict=d.dict||{best:0,runs:0};d.sel=d.sel||null;
  return{d,save(){try{localStorage.setItem("ing-v1",JSON.stringify(d))}catch(e){}}}})();
 const D=store.d;
-const sel=()=>{const ids=D.sel||SETS.map(s=>s.id);return all().filter(i=>ids.includes(i.set))};
+const sel=()=>{const ids=D.sel||SETSV().map(s=>s.id);return all().filter(i=>ids.includes(i.set))};
 /* ===================== SPEECH ===================== */
 let voice=null;
 function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;
  if(!v.length)return;if(!voice)$("#vnote").style.display="block",$("#vnote").textContent="Tu dispositivo no tiene voz en inglés / Zure gailuak ez dauka ingelesezko ahotsik."}
 if("speechSynthesis"in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(text,rate=.9){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u)}
-$("#stop").onclick=()=>speechSynthesis&&speechSynthesis.cancel();
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let cur=null;
+function stopAll(){if(cur){cur.onended=null;cur.onerror=null;cur.pause();cur=null}if("speechSynthesis"in window)speechSynthesis.cancel()}
+// plays the recorded mp3 (audio/en/<slug>[-slow].mp3); falls back to the browser voice. Resolves when finished.
+function say(text,rate=.9){stopAll();return new Promise(res=>{const a=new Audio("audio/en/"+slug(text)+(rate<.7?"-slow":"")+".mp3");cur=a;let fb=false;
+ const f=()=>{if(fb)return;fb=true;if(!("speechSynthesis"in window))return res();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";if(voice)u.voice=voice;u.rate=rate;u.onend=res;u.onerror=res;speechSynthesis.speak(u)};
+ a.onended=res;a.onerror=f;a.play().catch(f)})}
+$("#stop").onclick=stopAll;
 /* ===================== NAV / LANG ===================== */
+$("#ev").innerHTML='<option value="all">Guztiak / Todas</option>'+EVALS.map(e=>'<option value="'+e.id+'">'+e.eu+" / "+e.es+"</option>").join("");
+$("#ev").value=D.ev||"all";
+$("#ev").onchange=()=>{D.ev=$("#ev").value;D.sel=null;store.save();const k=location.hash.slice(1)||"home";go(R[k]?k:"home")};
 const PAGES=[["home","Inicio · Hasiera"],["vocab","Vocabulary"],["cards","Flashcards"],["dict","Dictation"],["quiz","Quiz"],["gram","Grammar"],["idioms","Idioms"]];
 $("#nav").innerHTML=PAGES.map(([k,t])=>`<button data-p="${k}">${t}</button>`).join("");
-function go(k){$$(".pg").forEach(p=>p.classList.toggle("on",p.id==="p-"+k));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===k));scrollTo(0,0);speechSynthesis&&speechSynthesis.cancel();(R[k]||(()=>{}))();location.hash=k}
+function go(k){$$(".pg").forEach(p=>p.classList.toggle("on",p.id==="p-"+k));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===k));scrollTo(0,0);stopAll();(R[k]||(()=>{}))();location.hash=k}
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.p)};
 $("#lang").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.body.dataset.l=b.dataset.l;$$("#lang button").forEach(x=>x.classList.toggle("on",x===b));D.lang=b.dataset.l;store.save()};
 if(D.lang){document.body.dataset.l=D.lang;$$("#lang button").forEach(x=>x.classList.toggle("on",x.dataset.l===D.lang))}
 document.addEventListener("click",e=>{const s=e.target.closest("[data-say]");if(s){e.stopPropagation();say(s.dataset.say,+s.dataset.rate||.9)}});
-function setPicker(id,onchange){const ids=D.sel||SETS.map(s=>s.id);
- return `<div class="sets" id="${id}">${SETS.map(s=>`<label><input type="checkbox" value="${s.id}" ${ids.includes(s.id)?"checked":""}>${esc(s.title)}</label>`).join("")}</div>`}
+function setPicker(id,onchange){const ids=D.sel||SETSV().map(s=>s.id);
+ return `<div class="sets" id="${id}">${SETSV().map(s=>`<label><input type="checkbox" value="${s.id}" ${ids.includes(s.id)?"checked":""}>${esc(s.title)}</label>`).join("")}</div>`}
 function bindPicker(id,cb){$("#"+id).onchange=()=>{const v=$$("input:checked","#"+id).map(i=>i.value);D.sel=v.length?v:null;store.save();cb()}}
 /* ===================== RENDERERS ===================== */
 const R={};
@@ -220,7 +235,7 @@ const R={};
 R.home=()=>{const a=all(),k=a.filter(i=>D.known[i.en]).length;
  $("#p-home").innerHTML=`<h2>Unit 2 · At the safari park</h2>
  <div class="card"><p><span class="eu">Hemen ikasi eta praktikatu dezakezu: hiztegia, dictadoa, idiomak eta gramatika. Ingelesa ingelesez ikusiko duzu; azalpenak euskaraz eta gaztelaniaz.</span><span class="es">Aquí puedes estudiar y practicar: vocabulario, dictado, idioms y gramática. Verás el inglés en inglés; las explicaciones en euskera y en castellano.</span></p>
- <div class="stat"><div><b>${a.length}</b><span>words / hitzak</span></div><div><b>${k}</b><span>known / dakizkidanak</span></div><div><b>${D.dict.best||0}%</b><span>best dictation / dictado onena</span></div><div><b>${IDIOMS.length}</b><span>idioms</span></div></div>
+ <div class="stat"><div><b>${a.length}</b><span>words / hitzak</span></div><div><b>${k}</b><span>known / dakizkidanak</span></div><div><b>${D.dict.best||0}%</b><span>best dictation / dictado onena</span></div><div><b>${IDV().length}</b><span>idioms</span></div></div>
  <div class="prog"><i style="width:${a.length?k*100/a.length:0}%"></i></div></div>
  <div class="card"><h3>Plan sugerido · Ikasteko plana</h3><ol>
  <li><b>Vocabulary</b>: <span class="eu">entzun eta irakurri.</span><span class="es">escucha y lee.</span></li>
@@ -237,12 +252,12 @@ R.vocab=()=>{
  <div class="tools"><button id="hv1"><span class="eu">Ezkutatu itzulpena</span><span class="es">Ocultar traducción</span></button><button id="hv2"><span class="eu">Ezkutatu ingelesa</span><span class="es">Ocultar inglés</span></button><button id="hl">&#128266; <span class="eu">Entzun dena</span><span class="es">Escuchar todo</span></button></div>
  <p class="note"><span class="eu">Ezkutatuta dagoena ikusteko, sakatu gainean.</span><span class="es">Toca una palabra borrosa para verla.</span></p>
  <div class="tw"><table id="vt"><thead><tr><th>English</th><th>Euskara · Castellano</th><th></th></tr></thead><tbody>
- ${SETS.map(s=>`<tr class="setrow"><td colspan="3">${esc(s.unit)} · ${esc(s.title)}</td></tr>`+s.items.map(i=>`<tr><td class="enc en">${esc(i.en)}</td><td class="tr">${tr(i)}</td><td><button class="spk" data-say="${esc(i.en)}">&#128266;</button></td></tr>`).join("")).join("")}
+ ${SETSV().map(s=>`<tr class="setrow"><td colspan="3">${esc(s.unit)} · ${esc(s.title)}</td></tr>`+s.items.map(i=>`<tr><td class="enc en">${esc(i.en)}</td><td class="tr">${tr(i)}</td><td><button class="spk" data-say="${esc(i.en)}">&#128266;</button></td></tr>`).join("")).join("")}
  </tbody></table></div>`;
  const t=$("#vt");$("#hv1").onclick=e=>{t.classList.toggle("hide-tr");e.currentTarget.classList.toggle("on")};
  $("#hv2").onclick=e=>{t.classList.toggle("hide-en");e.currentTarget.classList.toggle("on")};
  t.onclick=e=>{const c=e.target.closest("td.tr,td.enc");if(c)c.classList.toggle("rev")};
- let stop=false;$("#hl").onclick=async()=>{const list=all();for(const i of list){await new Promise(r=>{if(!("speechSynthesis"in window))return r();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(i.en);u.lang="en-GB";if(voice)u.voice=voice;u.rate=.85;u.onend=()=>setTimeout(r,500);u.onerror=r;speechSynthesis.speak(u)})}}};
+ $("#hl").onclick=async()=>{for(const i of all()){await say(i.en,.9);await new Promise(r=>setTimeout(r,500))}}};
 /* ---- FLASHCARDS ---- */
 R.cards=()=>{let only=false,dir=0;
  const draw=()=>{const items=sel().filter(i=>!only||!D.known[i.en]);
@@ -340,13 +355,13 @@ R.idioms=()=>{
  let lvl=0;
  const hid=(id,idx)=>{let h=0;for(const c of id+idx)h=(h*31+c.charCodeAt(0))%97;return h%4};  // 0..3 deterministic
  const draw=()=>{$("#p-idioms").innerHTML=`<h2>Idioms</h2><div class="tools"><b><span class="eu">Ezkutatu hitzak:</span><span class="es">Ocultar palabras:</span></b>${[0,1,2,3].map(n=>`<button class="b ${n===lvl?"main":""}" data-l="${n}">${["0","25%","50%","75%"][n]}</button>`).join("")}</div>
-  ${IDIOMS.map(d=>{const ws=d.en.split(" ");return `<div class="card" data-id="${d.id}"><div class="big en">${ws.map((w,k)=>{const hide=lvl>0&&hid(d.id,k)<lvl;return `<span class="w ${hide?"h":""}">${esc(w)}</span>`}).join(" ")} <button class="spk" data-say="${esc(d.en)}">&#128266;</button></div>
+  ${IDV().map(d=>{const ws=d.en.split(" ");return `<div class="card" data-id="${d.id}"><div class="big en">${ws.map((w,k)=>{const hide=lvl>0&&hid(d.id,k)<lvl;return `<span class="w ${hide?"h":""}">${esc(w)}</span>`}).join(" ")} <button class="spk" data-say="${esc(d.en)}">&#128266;</button></div>
   <p><b>ES:</b> ${esc(d.es)} &middot; <b>EU:</b> ${esc(d.eu)}</p><p class="note"><span class="eu">${esc(d.how.eu)}</span><span class="es">${esc(d.how.es)}</span></p>
   <details><summary><b><span class="eu">Ordenatu hitzak</span><span class="es">Ordena las palabras</span></b></summary><div class="ord"></div></details>
   <details><summary><b><span class="eu">Idatzi buruz</span><span class="es">Escríbelo de memoria</span></b></summary><div class="mem"></div></details></div>`}).join("")}`;
   $$("[data-l]","#p-idioms").forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;draw()});
   $$(".w.h","#p-idioms").forEach(w=>w.onclick=()=>w.classList.remove("h"));
-  IDIOMS.forEach(d=>{const card=$(`.card[data-id=${d.id}]`);
+  IDV().forEach(d=>{const card=$(`.card[data-id=${d.id}]`);
    // order game
    const o=$(".ord",card);const init=()=>{const ws=d.en.split(" ");let ans=[];const sh=shuffle(ws.map((w,k)=>({w,k})));
     o.innerHTML=`<p class="note"><span class="eu">${esc(d.es)}</span><span class="es">${esc(d.es)}</span></p><div class="ans"><span class="a"></span>&nbsp;</div><div class="tiles">${sh.map(t=>`<button class="tile" data-k="${t.k}">${esc(t.w)}</button>`).join("")}</div><div class="tools"><button class="b rs">Reset</button></div><div class="fb"></div>`;
